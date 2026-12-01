@@ -1,0 +1,22 @@
+@font-face { font-family: "Instrument Serif"; src: url("breathing-reel/fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("breathing-reel/fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url("breathing-reel/fonts/Manrope.ttf") format("truetype"); font-display: swap; }
+.essays-page { background: var(--paper); color: var(--ink); }
+.essay-wrap { width: min(100% - 2 * var(--gutter), 980px); margin: auto; padding: calc(var(--header-h) + clamp(44px, 7vw, 96px)) 0 clamp(64px, 9vw, 120px); }
+.collection-head { display: grid; grid-template-columns: 1fr minmax(160px, 28%); align-items: center; gap: clamp(28px, 7vw, 90px); }
+.collection-head img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+.essays-page main .label { color: var(--sage-ink); }
+.essay-wrap h1 { font: normal clamp(3.3rem, 7vw, 6.5rem)/1 var(--serif); margin: .24em 0; }
+.essay-wrap .lede { color: var(--ink-soft); margin: 1em 0; }
+.essay-entry { margin-top: clamp(40px, 6vw, 85px); padding-top: 32px; border-top: 1px solid var(--line-light); }
+.essay-entry h2, .essay-reader h2 { font: normal clamp(2rem, 4vw, 3rem)/1.12 var(--serif); margin: .4em 0; }
+.essay-entry h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.essay-reader { max-width: 65ch; margin: auto; }
+.essay-reader header > a { color: var(--sage-ink); text-decoration: underline; text-underline-offset: .25em; }
+.essay-reader .byline { color: var(--ink-soft); font-size: .9rem; }
+.essay-reader aside { margin: 2.1rem 0; padding: 1rem 1.3rem; border-left: 2px solid var(--sage-ink); background: var(--paper-2); }
+.essay-reader aside p { margin: .4em 0 0; }
+.essay-reader > p { font-size: clamp(1.02rem, 1.3vw, 1.14rem); line-height: 1.8; margin: 1.1em 0; }
+.essay-reader h2 { margin-top: 1.5em; }
+.essay-reader > .arrow-link { margin-top: 2rem; }
+@media (max-width: 620px) { .collection-head { grid-template-columns: 1fr; } .collection-head img { width: 100%; height: 210px; object-position: 50% 36%; } }
