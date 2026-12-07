@@ -15,8 +15,13 @@ for(const patch of [{email:'bad'},{consent:'no'},{_gotcha:'bot'},{list:'unexpect
 assert.equal(rows.length,2);
 assert.equal(ctx.doPost({parameter:{...valid,list:'Classes, workshops and programme'}}).ok,true);
 assert.equal(rows.length,3);
+assert.equal(rows[1][5],'');
+assert.equal(ctx.doPost({parameter:{...valid,email:'named@example.com',first_name:'  Sam  '}}).ok,true);
+assert.equal(rows.at(-1)[5],'Sam');
+assert.equal(ctx.doPost({parameter:{...valid,email:'long@example.com',first_name:'x'.repeat(81)}}).ok,false);
+assert.equal(rows.length,4);
 assert.equal(ctx.safeCell_('=test@example.com'),"'=test@example.com");
 failWrite=true;
 assert.equal(ctx.doPost({parameter:{...valid,email:'other@example.com'}}).ok,false);
 assert.equal(JSON.stringify(ctx.doGet()).includes('example.com'),false);
-console.log('PASS: save, deduplication, distinct interests, validation, honeypot, formula escaping, failed write, private GET');
+console.log('PASS: save, deduplication, distinct interests, first name, validation, honeypot, formula escaping, failed write, private GET');

@@ -481,8 +481,14 @@ document.querySelectorAll("[data-waitlist]").forEach((form) => {
       const result = await response.json();
       if (result.ok !== true) throw new Error("Signup not saved");
       form.classList.add("is-done");
-      status.textContent = "You’re on the list. I’ll be in touch when dates are set.";
+      status.textContent = form.dataset.successMessage || "You’re on the list. I’ll be in touch when dates are set.";
       button.textContent = "You’re on the list";
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "waitlist_signup",
+        waitlist_list: form.elements.list?.value || "",
+        waitlist_page: location.pathname
+      });
     } catch {
       status.innerHTML = 'That didn\'t go through. Try again, or <a href="https://ig.me/m/the.breath.reset" target="_blank" rel="noopener">message me on Instagram</a>.';
     } finally {

@@ -12,6 +12,8 @@ The browser uses a standard URL-encoded POST and follows the Google response red
 
 After changes to Apps Script, use **Deploy → Manage deployments → Edit → New version** to update the existing URL.
 
+The programme form also sends `first_name`, saved in column F (**First name**). Other forms leave it blank. After pasting the updated `Code.gs`, run `setup` once more to add the header to an existing sheet, then deploy a new version. Until then the deployed script ignores the name and still saves the email.
+
 The script validates inputs, escapes spreadsheet formulas, uses a write lock, ignores honeypot entries, and deduplicates email/interest pairs. A public endpoint can still receive spam; it is not a newsletter platform. Honour removal requests before sending updates. Google service quotas apply; notification failures never undo saved signups. See [Apps Script web apps](https://developers.google.com/apps-script/guides/web) and [quotas](https://developers.google.com/apps-script/guides/services/quotas).
 
 ## Local checks
