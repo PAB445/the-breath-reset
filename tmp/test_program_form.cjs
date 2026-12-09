@@ -29,11 +29,12 @@ const URL = 'http://localhost:8765/program.html';
   // Every waitlist link points at the single form.
   {
     const { page } = await open((r) => r.abort());
-    const hrefs = await page.$$eval('a', (as) => as.filter((a) => /waitlist/i.test(a.textContent)).map((a) => a.getAttribute('href')));
+    const hrefs = await page.$$eval('a', (as) => as.filter((a) => /free intro session/i.test(a.textContent)).map((a) => a.getAttribute('href')));
     console.log('waitlist links:', hrefs);
+    assert.ok(hrefs.length > 0);
     assert.ok(hrefs.every((h) => h === '#waitlist' || h === 'program.html#waitlist'));
     assert.equal(await page.locator('form[data-waitlist]').count(), 1);
-    for (const id of ['why', 'weeks', 'included', 'facilitator', 'safety', 'waitlist']) assert.equal(await page.locator(`#${id}`).count(), 1, id);
+    for (const id of ['why', 'weeks', 'included', 'facilitator', 'suitability', 'waitlist']) assert.equal(await page.locator(`#${id}`).count(), 1, id);
     const headings = await page.$$eval('h1, h2, h3', (hs) => hs.map((h) => `${h.tagName} ${h.textContent.trim()}`));
     console.log(headings.join('\n'));
     const noAlt = await page.$$eval('img', (imgs) => imgs.filter((i) => !i.hasAttribute('alt')).length);
@@ -67,11 +68,11 @@ const URL = 'http://localhost:8765/program.html';
     const body = new URLSearchParams(posted[0]);
     assert.equal(body.get('first_name'), 'Sam');
     assert.equal(body.get('email'), 'sam@example.com');
-    assert.equal(body.get('list'), 'Six-week program');
+    assert.equal(body.get('list'), 'Six-week programme');
     assert.equal(body.get('source'), 'index.html');
     assert.equal(body.get('consent'), 'yes');
     const status = await page.textContent('#waitlist .waitlist-status');
-    assert.equal(status, 'You’re on the list. I’ll be in touch with more details about the February program and an invitation to a free introductory breathwork session.');
+    assert.equal(status, 'You’re on the list! I’ll be in touch with details of the free introductory session and the six-week program.');
     const events = await page.evaluate(() => window.dataLayer.filter((e) => e && e.event === 'waitlist_signup'));
     assert.equal(events.length, 1);
     console.log('dataLayer event:', JSON.stringify(events[0]));
