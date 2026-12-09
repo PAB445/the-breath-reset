@@ -1,6 +1,6 @@
 # Six-week program launch: Instagram campaign
 
-Launch-day assets for the six-week breathwork program (February 2028, Darlinghurst Community Centre, Thursday evenings). The program is the offer; the call to action is **Register for the free intro session**. **Nothing here is published yet.** Every asset needs approval before it goes live.
+Launch-day assets for the six-week breathwork program (February 2028, Darlinghurst Community Centre, Thursday evenings). The program is the offer. The call to action everywhere, matching `program.html`, is **Register for the free intro session**. **Nothing here is published yet.** Every asset needs approval before it goes live.
 
 ## Files
 
@@ -19,7 +19,7 @@ Launch-day assets for the six-week breathwork program (February 2028, Darlinghur
 
 ## Photography and handouts
 
-- **Slide 3**: original `DSCF1605.jpg` from the Inner Exhale workshop shoot (`~/Downloads/Breath work.zip`). Suraj hands out notes to seated participants.
+- **Slide 3**: original `_NZF8488.jpg` (`tmp/ig-launch/originals/`), resized to `workshop-breathing-hand-on-chest.jpg`. Suraj breathes with eyes closed and a hand on his chest. The earlier choice, `DSCF1605.jpg` (`workshop-handing-out-notes.jpg`), is still in `source/images/`.
 - **Story 3**: original `DSCF1634.jpg` from the same shoot. A participant breathes with a hand on her chest while Suraj guides the group.
 - Both photos are only scaled and cropped. Faces and content are unchanged, with no retouching or generation. Story 3 adds a gradient overlay so the type stays readable.
 - **Slide 5**: the three handouts are the original files from `assets/program/materials/`. They're placed with scaling, slight rotation and shadows only; their content is untouched. The Downshift sits in front and is the largest.

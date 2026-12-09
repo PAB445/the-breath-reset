@@ -562,7 +562,7 @@ document.querySelectorAll("[data-waitlist]").forEach((form) => {
       if (result.ok !== true) throw new Error("Signup not saved");
       form.classList.add("is-done");
       status.textContent = form.dataset.successMessage || "You’re on the list. I’ll be in touch when dates are set.";
-      button.textContent = "You’re on the list";
+      button.textContent = form.dataset.successButton || "You’re on the list";
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: "waitlist_signup",

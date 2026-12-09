@@ -117,8 +117,8 @@ em { font-style: italic; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.paper .meta, .paper-2 .meta { color: rgba(23, 19, 15, 0.5); }
-.night .meta { color: rgba(239, 231, 217, 0.5); }
+.paper .meta, .paper-2 .meta { color: rgba(23, 19, 15, 0.62); }
+.night .meta { color: rgba(239, 231, 217, 0.6); }
 .meta .count { font-variant-numeric: tabular-nums; letter-spacing: 0.1em; }
 
 .lockup { display: flex; align-items: center; gap: 22px; }
@@ -134,7 +134,6 @@ em { font-style: italic; }
   flex-direction: column;
 }
 .s1 .eyebrow { color: var(--paper); font-size: 23px; }
-.s1 .eyebrow span { color: var(--clay); }
 .s1-body { margin-top: auto; margin-bottom: auto; padding-top: 28px; }
 .s1 .display {
   font-size: 172px;
@@ -143,20 +142,31 @@ em { font-style: italic; }
 }
 .s1 .display em { display: block; }
 .s1 .lede {
-  margin-top: 52px;
-  max-width: 760px;
-  font: 400 38px/1.42 var(--sans);
+  margin-top: 48px;
+  max-width: 830px;
+  font: 400 40px/1.42 var(--sans);
   color: var(--mist);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .s1 .meta {
   position: static;
-  padding: 30px 0 44px;
+  align-items: flex-end;
+  padding: 34px 0 44px;
   border-top: 1px solid var(--line-dark);
-  font-size: 23px;
+}
+.s1-details { display: grid; gap: 14px; }
+.s1-details .program {
+  font: 600 29px/1.2 var(--sans);
+  letter-spacing: 0.14em;
+  color: var(--clay);
+}
+.s1-details .when {
+  font: 500 36px/1.2 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--paper);
 }
-.s1 .meta .count { color: rgba(239, 231, 217, 0.5); }
+.s1 .meta .count { padding-bottom: 6px; color: rgba(239, 231, 217, 0.6); }
 
 /* Slide 2 · The problem */
 .s2 { padding: 150px var(--pad) 0; }
@@ -166,107 +176,110 @@ em { font-style: italic; }
 }
 .s2 .headline em { display: inline-block; margin-top: 10px; }
 .recognise {
-  margin-top: 96px;
+  margin-top: 84px;
   border-top: 1px solid var(--line-light);
 }
 .recognise li {
-  padding: 34px 0;
+  padding: 32px 0;
   border-bottom: 1px solid var(--line-light);
-  font: 500 35px/1.36 var(--sans);
+  font: 500 38px/1.36 var(--sans);
   color: var(--ink);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Slide 3 · A different approach */
 .s3-photo {
   position: absolute;
   inset: 0 0 auto;
-  height: 640px;
+  height: 720px;
 }
 .s3-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 38%;
+  object-position: 50% 47%;
 }
 .s3-copy {
   position: absolute;
-  top: 640px;
+  top: 720px;
   left: var(--pad);
   right: var(--pad);
   padding-top: 26px;
 }
 .caption {
-  font: 500 20px/1.4 var(--sans);
+  font: 500 21px/1.4 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(23, 19, 15, 0.5);
+  color: rgba(23, 19, 15, 0.62);
 }
 .s3 .headline {
-  margin-top: 46px;
-  font-size: 78px;
+  margin-top: 32px;
+  font-size: 80px;
   line-height: 1.02;
 }
-.s3 .body { margin-top: 30px; font-size: 32px; max-width: 860px; }
-.s3 .body + .body { margin-top: 18px; }
+.s3 .body { margin-top: 26px; font-size: 36px; line-height: 1.45; color: var(--ink); }
+.s3 .body + .body { margin-top: 20px; }
 
 /* Slide 4 · The outcomes */
-.s4 { padding: 112px var(--pad) 0; }
+.s4 { padding: 100px var(--pad) 0; }
 .s4 .headline {
-  margin-top: 22px;
   font-size: 112px;
   line-height: 1;
 }
 .outcomes {
-  margin-top: 60px;
+  margin-top: 48px;
   border-top: 1px solid var(--line-light);
 }
 .outcomes li {
   display: grid;
-  grid-template-columns: 82px 1fr;
-  padding: 32px 0 34px;
+  grid-template-columns: 72px 1fr;
+  padding: 28px 0 30px;
   border-bottom: 1px solid var(--line-light);
 }
-.outcomes .num { padding-top: 16px; }
+.outcomes .num { padding-top: 22px; }
 .outcomes h3 {
-  font: 400 56px/1.05 var(--serif);
-  letter-spacing: -0.005em;
+  font: 400 66px/1.02 var(--serif);
+  letter-spacing: -0.008em;
 }
 .outcomes p {
   margin-top: 10px;
-  font: 400 29px/1.45 var(--sans);
+  font: 400 31px/1.42 var(--sans);
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
 /* Slide 5 · The substance */
-.s5 { padding: 100px var(--pad) 0; }
+.s5 { padding: 92px var(--pad) 0; }
 .s5 .headline {
-  font-size: 96px;
+  font-size: 92px;
   line-height: 1;
+  text-wrap: nowrap;
 }
-.s5 .headline em { display: block; }
 .pillars {
   display: grid;
-  grid-template-columns: 0.9fr 1.05fr 1.2fr;
-  gap: 30px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
   margin-top: 40px;
-  padding-top: 26px;
+  padding-top: 28px;
   border-top: 1px solid var(--line-light);
 }
-.pillars li {
-  font: 400 33px/1.15 var(--serif);
+.pillars h3 {
+  font: 400 50px/1 var(--serif);
   color: var(--ink);
-  text-wrap: balance;
 }
-.pillars .num { display: block; margin-bottom: 12px; font-size: 19px; }
+.pillars p {
+  margin-top: 12px;
+  font: 400 28px/1.38 var(--sans);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
 
 .handouts {
   position: absolute;
   left: 0;
   right: 0;
-  top: 545px;
-  height: 590px;
+  top: 520px;
+  height: 600px;
 }
 .handout {
   position: absolute;
@@ -303,24 +316,23 @@ em { font-style: italic; }
   position: absolute;
   left: var(--pad);
   right: var(--pad);
-  top: 1148px;
-  font-size: 27px !important;
-  line-height: 1.45 !important;
+  top: 1134px;
+  font-size: 31px !important;
+  line-height: 1.42 !important;
+  color: var(--ink) !important;
 }
 
 /* Slide 6 · The invitation */
-.s6 { padding: 120px var(--pad) 0; }
+.s6 { padding: 100px var(--pad) 0; }
 .s6 .headline {
-  margin-top: 30px;
+  margin-top: 24px;
   font-size: 112px;
-  line-height: 0.98;
-  text-wrap: nowrap;
+  line-height: 0.96;
 }
-.s6 .headline em { font-size: 96px; letter-spacing: -0.02em; }
-.s6 .body { margin-top: 44px; font-size: 33px; max-width: 860px; }
-.s6 .assure { margin-top: 34px; }
-.s6 .facts { margin-top: 56px; }
-.s6 .cta { margin-top: 56px; }
+.s6 .headline em { display: block; }
+.s6-copy { margin-top: 40px; }
+.s6 .body { font-size: 33px; line-height: 1.45; color: var(--paper); }
+.s6 .body + .body { margin-top: 20px; }
 .assure {
   margin-top: 26px;
   padding-left: 24px;
@@ -328,54 +340,40 @@ em { font-style: italic; }
   font: 500 29px/1.5 var(--sans);
   color: var(--paper);
 }
-.facts {
+.s6-program {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 18px 0;
-  margin: 46px 0 0;
-  padding: 24px 0 26px;
+  gap: 4px;
+  margin-top: 40px;
+  padding-top: 26px;
   border-top: 1px solid var(--line-dark);
-  border-bottom: 1px solid var(--line-dark);
+  font: 500 30px/1.4 var(--sans);
+  color: var(--mist);
 }
-.facts .facts-title {
-  grid-column: 1 / -1;
-  font: 600 20px/1.4 var(--sans);
+.s6-program .program-title {
+  margin-bottom: 8px;
+  font: 600 21px/1.4 var(--sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--clay);
 }
-.facts > div { display: grid; gap: 4px; }
-.facts > div:nth-of-type(2) { padding-left: 40px; margin-left: 40px; border-left: 1px solid var(--line-dark); }
-.facts > div.wide { grid-column: 1 / -1; }
-.facts div dt {
-  font: 600 19px/1.4 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sage-bright);
-}
-.facts dd { font: 500 29px/1.3 var(--sans); color: var(--paper); }
 .cta {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  margin-top: 44px;
+  display: grid;
+  gap: 18px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line-dark);
 }
-.button {
-  display: inline-flex;
-  align-items: center;
-  height: 88px;
-  padding: 0 46px;
-  border-radius: 999px;
-  background: var(--sage);
-  color: var(--night);
-  font: 600 30px/1 var(--sans);
-  letter-spacing: 0.005em;
+.cta-line {
+  font: italic 400 64px/1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--sage-bright);
 }
 .cta-note {
   font: 600 22px/1 var(--sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--sage-bright);
+  white-space: nowrap;
 }
 
 /* Story 3 · Free introductory session */

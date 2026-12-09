@@ -29,7 +29,7 @@ const URL = 'http://localhost:8765/program.html';
   // Every waitlist link points at the single form.
   {
     const { page } = await open((r) => r.abort());
-    const hrefs = await page.$$eval('a', (as) => as.filter((a) => a.textContent.trim() === 'Get a free session invite').map((a) => a.getAttribute('href')));
+    const hrefs = await page.$$eval('a', (as) => as.filter((a) => a.textContent.trim() === 'Register for the free intro session').map((a) => a.getAttribute('href')));
     console.log('waitlist links:', hrefs);
     assert.ok(hrefs.length > 0);
     assert.ok(hrefs.every((h) => h === '#waitlist' || h === 'program.html#waitlist'));
@@ -72,7 +72,10 @@ const URL = 'http://localhost:8765/program.html';
     assert.equal(body.get('source'), 'index.html');
     assert.equal(body.get('consent'), 'yes');
     const status = await page.textContent('#waitlist .waitlist-status');
-    assert.equal(status, 'You’re on the list! I’ll be in touch with details of the free introductory session and the six-week program.');
+    assert.equal(status, 'Thanks, I’ve received your registration for the free intro session on 4 February 2028 at 6:15pm. I’ll email you to confirm your place.');
+    assert.equal(await page.textContent('#waitlist button[type=submit]'), 'Registration received');
+    const stale = await page.evaluate(() => /waitlist|on the list|session invite|receive an invitation/i.test(document.querySelector('main').innerText));
+    assert.equal(stale, false);
     const events = await page.evaluate(() => window.dataLayer.filter((e) => e && e.event === 'waitlist_signup'));
     assert.equal(events.length, 1);
     console.log('dataLayer event:', JSON.stringify(events[0]));
