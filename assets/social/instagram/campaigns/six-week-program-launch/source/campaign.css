@@ -470,7 +470,7 @@ em { font-style: italic; }
   color: var(--mist);
 }
 .sticker-space {
-  /* Left empty on purpose: the native link sticker "Get a free session invite" is placed here when publishing. */
+  /* Left empty on purpose: the native link sticker "Register for the free intro session" is placed here when publishing. */
   height: 180px;
   margin-top: 16px;
 }

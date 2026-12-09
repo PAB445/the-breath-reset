@@ -26,7 +26,7 @@
     el("div", "guide-band top", overlay, "Instagram UI · keep clear (250 px)");
     el("div", "guide-band bottom", overlay, "Instagram UI · keep clear (260 px)");
     const space = story.querySelector(".sticker-space");
-    const sticker = el("div", "guide-sticker", overlay, "Link sticker here\n“Get a free session invite”");
+    const sticker = el("div", "guide-sticker", overlay, "Link sticker here\n“Register for the free intro session”");
     sticker.style.whiteSpace = "pre-line";
     requestAnimationFrame(() => {
       const top = space.getBoundingClientRect().top - story.getBoundingClientRect().top;

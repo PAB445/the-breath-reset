@@ -1,6 +1,6 @@
 # Six-week program launch: Instagram campaign
 
-Launch-day assets for the six-week breathwork program (February 2028, Darlinghurst Community Centre, Thursday evenings). The program is the offer; the call to action is **Get a free session invite**. **Nothing here is published yet.** Every asset needs approval before it goes live.
+Launch-day assets for the six-week breathwork program (February 2028, Darlinghurst Community Centre, Thursday evenings). The program is the offer; the call to action is **Register for the free intro session**. **Nothing here is published yet.** Every asset needs approval before it goes live.
 
 ## Files
 
@@ -35,7 +35,7 @@ Launch-day assets for the six-week breathwork program (February 2028, Darlinghur
    - Six weeks of breathing, learning and reconnecting with your body.
    - Tap to explore the program.
 6. **Story 2**: post Suraj's talking-to-camera video (see below).
-7. **Story 3**: upload `story-3-free-session.png`. Add a **Link** sticker pointing to `https://www.thebreathreset.com.au/program.html#waitlist`, change its text to **Get a free session invite**, and place it in the empty space below "No commitment to enrol" (see `story-3-sticker-guide.png`).
+7. **Story 3**: upload `story-3-free-session.png`. Add a **Link** sticker pointing to `https://www.thebreathreset.com.au/program.html#waitlist`, change its text to **Register for the free intro session**, and place it in the empty space below "No commitment to enrol" (see `story-3-sticker-guide.png`).
 8. Save all three Stories to a new Highlight called **6-Week Program**, using `highlight/6-week-program-cover.png` as the cover.
 
 **Later:** once the free session date is confirmed, replace Story 3 in the Highlight with an updated version that includes the date and booking link. A separate feed post for the free session comes at that stage, not as part of this launch. Until then, don't add a session date, prices or capacity to any asset.
