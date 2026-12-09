@@ -1,6 +1,6 @@
 # The Breath Reset
 
-A static website with a concise homepage and dedicated Programme, Breathe with me (`breathe-with-me.html`), Practice and About pages. The Breath Lab lives on Practice; older homepage anchors redirect to their new destinations.
+A static website with a concise homepage and dedicated Program, Breathe with me (`breathe-with-me.html`), Practice and About pages. The Breath Lab lives on Practice; older homepage anchors redirect to their new destinations.
 
 Serve this folder with any static file server, for example `python3 -m http.server 8765`.
 
