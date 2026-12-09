@@ -34,11 +34,9 @@ tmp/.hf/
 
 # Long-form YouTube exports (~5 min, 16:9) — upload to YouTube separately
 assets/social/youtube/long/
-assets/social/youtube/relax/long/
 
 # YouTube Shorts — copies of the Instagram reels; regenerate via render_reel.py
 assets/social/youtube/shorts/
-assets/social/youtube/relax/shorts/
 
 # Retrain YouTube working/final exports not embedded on the website
 assets/social/youtube/retrain/breath-hold-test/*.mp4
@@ -91,6 +89,20 @@ assets/social/instagram/reel-frames/
 assets/social/instagram/carousels/
 assets/social/instagram/posts/
 
+# Retrain BOLT score reel -- source (symlink to bolt-test.mov) and renders;
+# regenerate via tmp/make_bolt_score_audio.py + tmp/render_bolt_score.py
+assets/social/instagram/practices/bolt-score/*.mp4
+assets/social/instagram/practices/bolt-score/source.mov
+bolt-test.mov
+tmp/bolt-score-frames/
+tmp/bolt-ref/
+
 # Event source clips; the site uses the silent *-web.mp4 + *-poster.jpg
 assets/events/*/*.mp4
 !assets/events/*/*-web.mp4
+
+# Instagram campaign proofs (./build.sh <view>)
+assets/social/instagram/campaigns/*/proofs/
+
+# Raw Instagram launch photo originals (multi-GB, local only)
+tmp/ig-launch/

@@ -6,9 +6,9 @@ This folder contains the Breath Hold Test assets:
 - `end-screen.png` — 1280x720 end screen
 - `timer-overlay.html` — browser timer overlay for screen recording
 - `timer-overlay.css` / `timer-overlay.js` — overlay styling and timing logic
-- `0629.mov` — source talking video
-- `0629-timer.mp4` — rendered video with the timer baked in from `03:05` to `04:15`
-- `0629-final.mp4` — final assembled video: `4s` cover, full talking video with timer, then `5s` end screen
+- `0629.mov` — source talking video. Not stored in this folder; drop it here before a re-render.
+- `Retrain_BreathHoldTest_Timer.mp4` — rendered video with the timer baked in from `03:05` to `04:15`
+- `Retrain_BreathHoldTest_Final.mp4` — final assembled video: `4s` cover, full talking video with timer, then `5s` end screen
 - `cover-still.png` — source still used in the cover image
 
 ## Timer Overlay

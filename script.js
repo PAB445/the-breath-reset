@@ -1,11 +1,11 @@
 /* Preserve bookmarks to content moved off the homepage. */
 if (/\/(?:index\.html)?$/.test(location.pathname)) {
   const movedSections = {
-    "#programme": "programme.html",
+    "#program": "program.html",
     "#lab": "practice.html#lab",
     "#lab-check": "practice.html#lab-check",
     "#class-times": "breathe-with-me.html#class-times",
-    "#safety": "programme.html#safety"
+    "#safety": "program.html#safety"
   };
   const followMovedSection = () => {
     const destination = movedSections[location.hash];
@@ -403,6 +403,86 @@ if (lab) {
   window.addEventListener("hashchange", applyLabLink);
   reset();
   applyLabLink();
+}
+
+/* ---------- Program weeks accordion ---------- */
+
+document.querySelectorAll("[data-weeks] .week-toggle").forEach((toggle) => {
+  const week = toggle.closest(".phase");
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    week.classList.toggle("is-open", open);
+  });
+});
+
+/* ---------- Program materials lightbox ---------- */
+
+const lightbox = document.querySelector("[data-lightbox]");
+const materials = [...document.querySelectorAll(".materials-card a[data-material]")]
+  .sort((a, b) => a.dataset.material - b.dataset.material);
+
+if (lightbox && materials.length && typeof lightbox.showModal === "function") {
+  const image = lightbox.querySelector("[data-lightbox-image]");
+  const stage = lightbox.querySelector("[data-lightbox-stage]");
+  const title = lightbox.querySelector("[data-lightbox-title]");
+  const count = lightbox.querySelector("[data-lightbox-count]");
+  const desc = lightbox.querySelector("[data-lightbox-desc]");
+  const zoom = lightbox.querySelector("[data-lightbox-zoom]");
+  let index = 0;
+  let opener = null;
+
+  const setZoom = (on) => {
+    stage.classList.toggle("is-zoomed", on);
+    zoom.setAttribute("aria-pressed", String(on));
+    zoom.textContent = on ? "Fit to screen" : "Enlarge";
+  };
+
+  const show = (i) => {
+    index = (i + materials.length) % materials.length;
+    const item = materials[index];
+    image.src = item.href;
+    image.alt = item.querySelector("img").alt;
+    title.textContent = item.dataset.title;
+    desc.textContent = item.dataset.desc;
+    count.textContent = `${index + 1} of ${materials.length}`;
+    stage.scrollTo(0, 0);
+    new Image().src = materials[(index + 1) % materials.length].href;
+  };
+
+  document.querySelectorAll("[data-materials] a[data-material]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      opener = link;
+      setZoom(false);
+      show(Number(link.dataset.material));
+      lightbox.showModal();
+      document.body.classList.add("lightbox-open");
+    });
+  });
+
+  lightbox.addEventListener("close", () => {
+    document.body.classList.remove("lightbox-open");
+    opener?.focus();
+  });
+  lightbox.querySelector("[data-lightbox-close]").addEventListener("click", () => lightbox.close());
+  lightbox.querySelector("[data-lightbox-prev]").addEventListener("click", () => show(index - 1));
+  lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => show(index + 1));
+  zoom.addEventListener("click", () => setZoom(!stage.classList.contains("is-zoomed")));
+  image.addEventListener("click", () => setZoom(!stage.classList.contains("is-zoomed")));
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox || event.target === stage) lightbox.close();
+  });
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      lightbox.close();
+      return;
+    }
+    if (event.target === stage && stage.classList.contains("is-zoomed")) return;
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
 }
 
 /* ---------- Founder film (load on demand) ---------- */

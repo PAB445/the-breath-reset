@@ -3211,3 +3211,7 @@ button, input, select, textarea { font-family: var(--sans); }
   .suitability-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 .program-signup { scroll-margin-top: var(--header-h); }
+@media (min-width: 761px) {
+  .program-route.refined .facilitator { align-items: stretch; }
+  .program-route.refined .facilitator-photo img { height: 100%; max-height: none; aspect-ratio: auto; }
+}

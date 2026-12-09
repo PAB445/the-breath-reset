@@ -598,6 +598,75 @@ BL_REEL_DIR="assets/social/instagram/reflections/biggest-breathwork-lesson/v2" \
 
 ---
 
+## BOLT score (Retrain talking-head reel with a guided breath hold)
+
+Introduces the Retrain phase, explains the overbreathing loop and what drives
+the first urge to breathe, then guides a BOLT test with a 30-second count-up
+timer. Built on the reflection-reel pipeline (all editorial decisions in data
+files beside the footage), with the guided-practice orb from `render_reel.py`
+for the safety card, the breath and the timer.
+
+**Folder:** `assets/social/instagram/practices/bolt-score/`
+
+| File | Purpose |
+|------|---------|
+| `source.mov` | Symlink to `bolt-test.mov` in the repo root (1620×1080, 30fps; gitignored) |
+| `edit.json` | Timeline (clips + gaps), timer, shots, every graphic's timing and copy, grade, music |
+| `captions.srt` | Captions on the finished timeline — burned in, and uploadable as-is |
+| `reel.mp4` | Final 1080×1920 with captions (gitignored) |
+| `reel-clean.mp4` | Same, no captions (gitignored) |
+| `cover.png` | Instagram cover — graded still, type inside the 4:5 grid |
+
+```bash
+HF_HOME=tmp/.hf tmp/.venv-asr/bin/python tmp/transcribe_bolt_score.py   # word stamps (new footage only)
+python3 tmp/make_bolt_score_captions.py --force   # rebuild captions.srt (discards hand edits)
+tmp/.venv-dsp/bin/python tmp/make_bolt_score_audio.py   # voice cleanup + score + mix
+BOLT_STILLS=1 python3 tmp/render_bolt_score.py    # check stills → tmp/bolt-score-frames/
+BOLT_PREVIEW=1 python3 tmp/render_bolt_score.py   # 540×960 proof
+python3 tmp/render_bolt_score.py                  # reel.mp4
+BOLT_CLEAN=1 python3 tmp/render_bolt_score.py     # reel-clean.mp4
+BOLT_COVER=1 python3 tmp/render_bolt_score.py     # cover.png
+```
+
+`tmp/bolt_score_edit.py` is the shared timeline. Unlike the reflection reels
+(which only lengthen pauses), the timeline here is a list of **clips** played
+at normal speed plus **gaps** that sit under the practice screen. The
+`"timer"` gap sizes itself so the talking head returns exactly
+`timer.duration + timer.after` seconds after the hold starts.
+
+### Common changes
+
+- **Timer length:** `timer.duration` (seconds). Everything after it re-times;
+  re-run the audio script, the captions script (`--force`) and the render.
+- **Timer start:** `timer.start_src`, the acoustic end of “hold your breath.”
+  The display is `floor((frame − start_frame) / fps)`, so it is real time.
+- **Graphics:** each block in `edit.json` (`loop`, `bolt_title`, `urge`,
+  `felt`, `not_max`, `routine`, `closing`) holds its copy and its source-time
+  cues — read them off `tmp/bolt-score-words.json`.
+- **Music:** `music.levels` sets the bed per section (the timer sits ~12 dB
+  under the explanation). `music.track` swaps in a licensed file with the
+  same levels, ducking and fades.
+- **Caption hidden under a title:** `caption_hide` (source windows). The SRT
+  keeps every line.
+
+### Design constraints baked into the scripts
+
+- **Less headroom than the earlier reels** (wider shot), so the start-screen
+  eyebrow sits in the bottom-left lockup with the `02 · RETRAIN` tag, not
+  over his head.
+- **Graphics band** y ~990–1400 on the upper chest over a deeper scrim;
+  captions stay at y ~1420–1540; x 90–950.
+- **Science colours:** CO₂ clay, O₂ sage. The urge graph is tagged
+  ILLUSTRATIVE, has no numbers, and O₂ dips gently rather than staying flat.
+- **The hold has no sound design:** one static chord, no piano, no air swell,
+  no ticks. The light on the ring wanders irregularly so it never reads as a
+  clock hand or a progress bar.
+- **Audio:** same chain as the reflection reels. Mouth-click repair runs at
+  21 dB (`audio.click_db`); the Breathe Light value of 15 dB catches this
+  recording’s final t/k consonants.
+
+---
+
 ## Breathe Light (Relax, 16:9 YouTube guided practice)
 
 Cinematic ~10-minute guided practice built from a Voice Memos recording
@@ -818,6 +887,11 @@ cd breathing-reel && ./serve.sh 8080
 | `make_biggest_lesson_captions.py` | word stamps + `edit.json` | `captions.srt` |
 | `make_biggest_lesson_audio.py` | source + `edit.json` | `tmp/biggest-lesson-{voice,music,mix}.wav` |
 | `render_biggest_lesson.py` | source + mix + `captions.srt` | `biggest-breathwork-lesson.mp4`, `cover.png` |
+| `bolt_score_edit.py` | `bolt-score/edit.json` | Shared timeline/framing/timer module (imported) |
+| `transcribe_bolt_score.py` | `bolt-score/source.mov` | `tmp/bolt-score-words.json` |
+| `make_bolt_score_captions.py` | word stamps + `edit.json` | `captions.srt` |
+| `make_bolt_score_audio.py` | source + `edit.json` | `tmp/bolt-score-{voice,music,mix}.wav` |
+| `render_bolt_score.py` | source + mix + `captions.srt` | `reel.mp4`, `reel-clean.mp4`, `cover.png` |
 
 ---
 

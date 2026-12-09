@@ -1,7 +1,15 @@
 /** Bind this script to the private signup spreadsheet. Run setup once before deploying. */
 const TAB_NAME = 'Signups';
 const HEADERS = ['Joined at', 'Email', 'Interest', 'Source page', 'Consent', 'First name'];
-const INTERESTS = ['Six-week programme', 'Classes, workshops and programme'];
+const INTERESTS = [
+  'Six-week program',
+  'Classes, workshops and program',
+  'Events and six-week program',
+  // Keep British spellings until the deployed script is updated.
+  'Six-week programme',
+  'Classes, workshops and programme',
+  'Events and six-week programme'
+];
 
 function setup() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
@@ -33,7 +41,7 @@ function doPost(e) {
   const email = String(p.email || '').trim().toLowerCase();
   const interest = String(p.list || '');
   const source = String(p.source || '');
-  // Optional: only the programme page asks for a first name.
+  // Optional: only the program page asks for a first name.
   const firstName = String(p.first_name || '').replace(/\s+/g, ' ').trim();
   if (p._gotcha) return json_({ ok: false });
   if (email.length > 254 || firstName.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||

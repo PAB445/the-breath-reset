@@ -1,0 +1,149 @@
+{
+  "_about": "Edit decision list for the Retrain 'BOLT score' reel. Every time is in SOURCE seconds (source.mov) unless the key says otherwise, so you can read them straight off tmp/bolt-score-words.json. Read by tmp/bolt_score_edit.py; see resources/docs/content-production.md.",
+
+  "source": "source.mov",
+  "source_duration": 144.61,
+  "fps": 30,
+
+  "_face": "Face centre in the 1620x1080 source. Every crop is anchored here.",
+  "face": {"x": 810, "y": 350},
+
+  "_grade": "Applied to the source before reframing (same controls as the reflection reels). saturation <1 pulls the midday bamboo toward the warm-earth palette; warmth is a 0-1 blend toward brand umber; highlights pulls the sunlit leaves down.",
+  "grade": {"saturation": 0.82, "contrast": 1.05, "brightness": -0.03, "gamma": 0.97, "warmth": 0.12, "vignette": 0.44},
+
+  "_timeline": "The finished video is these pieces laid end to end. A clip plays source [from, to] at normal speed (never sped up); a gap inserts silence under the practice screen. 'timer' sizes itself so the next clip starts timer.duration + timer.after seconds after the hold begins. Cuts between clips sit inside pauses.",
+  "timeline": [
+    {"from": 1.05,   "to": 25.62,  "_note": "welcome + feedback loop"},
+    {"from": 26.22,  "to": 38.95,  "_note": "the purpose of retraining (pause after 'loop.' 1.9s -> 1.3s, in-breath kept)"},
+    {"from": 39.75,  "to": 69.30,  "_note": "BOLT score + what drives the urge (pause 2.0s -> 1.2s)"},
+    {"from": 70.55,  "to": 88.90,  "_note": "preparing for the test (pause 3.4s -> 2.1s)"},
+    {"gap": 7.0,                   "_note": "safety card on the practice screen"},
+    {"from": 89.85,  "to": 108.75, "_note": "inhale / exhale / hold, then the reminder at its natural place 4.5s into the hold"},
+    {"gap": "timer",               "_note": "rest of the hold + the 'return to normal breathing' card"},
+    {"from": 110.55, "to": 140.15, "_note": "starting point, daily practice (outtake after 140.4 cut)"}
+  ],
+
+  "_tail": "After the last clip: crossfade to a settled frame, hold (closing message), fade to warm black, end card.",
+  "tail": {"settle_frame": 139.90, "settle_xfade": 0.35, "hold": 3.4, "fade_to_dark": 1.4, "end_card": 5.2},
+
+  "_shots": "Each shot runs until the next one starts (a cut). zoom 1.0 = full-height 9:16 crop; eases from [0] to [1] over the shot; keep <= 1.18. dx shifts the crop sideways in source px. Cuts sit in pauses or on timeline cuts.",
+  "shots": [
+    {"at": 1.05,   "zoom": [1.12, 1.16], "dx": 0,   "_note": "welcome, under the start screen"},
+    {"at": 5.20,   "zoom": [1.00, 1.02], "dx": 0,   "_note": "feedback loop -- wide, room on the chest"},
+    {"at": 26.22,  "zoom": [1.13, 1.17], "dx": 0,   "_note": "the central message -- closer, slow"},
+    {"at": 39.75,  "zoom": [1.03, 1.04], "dx": 0,   "_note": "BOLT title + urge graph"},
+    {"at": 62.30,  "zoom": [1.08, 1.08], "dx": 0,   "_note": "not a maximum -- still"},
+    {"at": 70.55,  "zoom": [1.12, 1.12], "dx": 0,   "_note": "preparation -- still, no movement"},
+    {"at": 110.55, "zoom": [1.04, 1.05], "dx": 0,   "_note": "starting point + daily routine card"},
+    {"at": 128.00, "zoom": [1.12, 1.16], "dx": 0,   "_note": "closing -- intimate"}
+  ],
+
+  "_start_screen": "Title over the live opening (already speaking); its words replace the caption for those words. |bars| mark the sage-italic turn.",
+  "start_screen": {
+    "until": 4.25,
+    "eyebrow": "THE BREATH RESET",
+    "label": "02 · RETRAIN",
+    "title": ["Welcome to the", "|Retrain phase|"]
+  },
+
+  "_loop": "Scene 2. Each node appears on its word; the return line draws back to node 'to' while he says 'breathe even more'.",
+  "loop": {
+    "in": 5.85, "out": 25.55,
+    "eyebrow": "ONE POSSIBLE LOOP",
+    "nodes": [
+      {"text": "Stress or anxiety",        "at": 6.00},
+      {"text": "Overbreathing",            "at": 8.22},
+      {"text": "Lower CO₂",                "at": 12.00},
+      {"text": "Uncomfortable sensations", "at": 13.66,
+       "detail": ["DIZZINESS", "TIGHTNESS", "AIR HUNGER"], "detail_at": [15.32, 16.08, 16.74]},
+      {"text": "Increased anxiety",        "at": 19.78}
+    ],
+    "return": {"to": 1, "from_t": 21.50, "to_t": 22.55},
+    "settle": 24.36
+  },
+
+  "_bolt_title": "Scene 4 title card.",
+  "bolt_title": {
+    "in": 44.08, "out": 47.30,
+    "title": "BOLT score",
+    "sub": "Body Oxygen Level Test",
+    "note": "A baseline for your breathing practice."
+  },
+
+  "_urge": "Scene 5 conceptual graph. No numbers; tagged ILLUSTRATIVE. CO2 rises; O2 falls only gently.",
+  "urge": {
+    "in": 47.40, "out": 59.30,
+    "tag": "ILLUSTRATIVE · A SHORT, COMFORTABLE HOLD",
+    "co2": [49.00, 52.30],
+    "o2": [53.14, 54.50],
+    "urge_at": 57.42,
+    "urge_label": "FIRST URGE TO BREATHE"
+  },
+
+  "_felt": "Where the first urge may be felt, on his gestures.",
+  "felt": {"in": 60.10, "second": 60.90, "out": 62.45, "words": ["Throat", "Diaphragm"]},
+
+  "_not_max": "Key instruction; held through the pause.",
+  "not_max": {"in": 63.00, "line2_at": 65.60, "out": 71.05,
+              "title": "NOT A MAXIMUM BREATH HOLD", "line2": "Stop at the first clear urge."},
+
+  "_caption_hide": "Source windows where the burned-in caption is hidden because an on-screen title says the same words (the SRT keeps every line).",
+  "caption_hide": [[62.70, 65.00], [104.40, 108.50]],
+
+  "_practice": "Scenes 6-8 on the practice screen (the guided-video orb). in = source time the crossfade starts; it ends when the last timeline clip begins (+fade_out).",
+  "practice": {
+    "in": 87.88, "fade_in": 1.0, "fade_out": 1.0,
+    "eyebrow": "THE BOLT SCORE",
+    "sub": "Breathe normally. No big breaths.",
+    "safety": {
+      "title": "Before you begin",
+      "lines": ["Practise seated, on dry land.",
+                "Never force the hold.",
+                "Skip the test if pregnant, or if breath-holding",
+                "is medically unsuitable for you.",
+                "Never practise while driving or in water."],
+      "muted_from": null,
+      "footer": "Stop sooner if you feel uncomfortable."
+    },
+    "_cues": "Orb scale: a normal breath, deliberately small (0.80 -> 0.88).",
+    "cues": [
+      {"label": "INHALE", "at": 91.54, "orb": [0.80, 0.88], "dur": 2.4},
+      {"label": "EXHALE", "at": 94.30, "orb": [0.88, 0.80], "dur": 2.8},
+      {"label": "HOLD",   "at": "timer"}
+    ]
+  },
+
+  "_timer": "Counts UP from 00:00. start_src = acoustic end of 'hold your breath.' Displayed seconds = floor((frame - start_frame) / fps). after = how long the end message holds before the talking head returns.",
+  "timer": {
+    "start_src": 100.06,
+    "duration": 30,
+    "after": 3.8,
+    "during": ["Stop at your first clear urge to breathe.",
+               "Return to normal breathing and note your time."],
+    "end": ["Return to normal breathing.",
+            "If you haven't felt an urge to breathe, stop here."]
+  },
+
+  "_routine": "Scene 9 summary card, with a small preview of the Breathe Light cover.",
+  "routine": {
+    "in": 116.60, "second": 119.42, "out": 127.95,
+    "eyebrow": "YOUR DAILY BREATH RESET",
+    "rows": [["01", "BOLT test", "Your baseline"],
+             ["02", "Breathe Light", "The retraining practice"]],
+    "preview": "../breathe-light/cover.png"
+  },
+
+  "_closing": "Shown in the tail hold, after the last word.",
+  "closing": {"lines": ["Track your score.", "|Notice how you feel.|"]},
+
+  "end_card": {"handle": "@the.breath.reset"},
+
+  "_music": "track: null uses the original score generated in tmp/make_bolt_score_audio.py. Set a path (relative to this folder) to use your own licensed track. levels are the bed level per section (0..1); duck_db is how far it dips under your voice.",
+  "music": {
+    "track": null, "gain_db": 0.0, "duck_db": 5.0,
+    "levels": {"intro": 0.42, "science": 0.52, "prep": 0.34, "practice": 0.24, "timer": 0.13, "closing": 0.56, "end": 0.80}
+  },
+
+  "_audio": "Voice loudness target and how hard the denoiser may work (dB). Higher denoise = cleaner but less natural. click_db: how far a 2 ms high-band spike must stand out to be treated as a mouth click (lower = more aggressive).",
+  "audio": {"voice_lufs": -16.0, "music_lufs": -27.5, "denoise_db": 14, "final_lufs": -15.0, "click_db": 21}
+}

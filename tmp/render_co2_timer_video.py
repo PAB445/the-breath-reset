@@ -8,10 +8,10 @@ from fractions import Fraction
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSET_DIR = os.path.join(ROOT, "assets", "social", "youtube", "co2-tolerance")
+ASSET_DIR = os.path.join(ROOT, "assets", "social", "youtube", "retrain", "breath-hold-test")
 INPUT_VIDEO = os.path.join(ASSET_DIR, "0629.mov")
-OUTPUT_VIDEO = os.path.join(ASSET_DIR, "0629-timer.mp4")
-OUTPUT_FINAL_VIDEO = os.path.join(ASSET_DIR, "0629-final.mp4")
+OUTPUT_VIDEO = os.path.join(ASSET_DIR, "Retrain_BreathHoldTest_Timer.mp4")
+OUTPUT_FINAL_VIDEO = os.path.join(ASSET_DIR, "Retrain_BreathHoldTest_Final.mp4")
 COVER_IMAGE = os.path.join(ASSET_DIR, "cover.png")
 END_IMAGE = os.path.join(ASSET_DIR, "end-screen.png")
 FRAME_DIR = os.path.join(ROOT, "tmp", "co2-timer-frames")
