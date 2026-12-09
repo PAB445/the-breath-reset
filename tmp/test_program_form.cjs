@@ -29,7 +29,7 @@ const URL = 'http://localhost:8765/program.html';
   // Every waitlist link points at the single form.
   {
     const { page } = await open((r) => r.abort());
-    const hrefs = await page.$$eval('a', (as) => as.filter((a) => /free intro session/i.test(a.textContent)).map((a) => a.getAttribute('href')));
+    const hrefs = await page.$$eval('a', (as) => as.filter((a) => a.textContent.trim() === 'Get a free session invite').map((a) => a.getAttribute('href')));
     console.log('waitlist links:', hrefs);
     assert.ok(hrefs.length > 0);
     assert.ok(hrefs.every((h) => h === '#waitlist' || h === 'program.html#waitlist'));
