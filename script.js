@@ -195,17 +195,7 @@ const renderFeatured = (host) => {
   return true;
 };
 
-const renderQuote = (host) => {
-  const t = testimonialFor(host.dataset.testimonial, host.dataset.context);
-  if (!t) return false;
-  host.replaceChildren(el("figure", { class: "tm-quote" }, [
-    el("blockquote", {}, el("p", { text: quoted(t.featured) })),
-    attribution(t)
-  ]));
-  return true;
-};
-
-const RENDERERS = { compact: renderCompact, featured: renderFeatured, quote: renderQuote };
+const RENDERERS = { compact: renderCompact, featured: renderFeatured };
 
 document.querySelectorAll("[data-testimonial-variant]").forEach((host) => {
   const rendered = RENDERERS[host.dataset.testimonialVariant]?.(host);

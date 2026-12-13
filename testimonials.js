@@ -48,12 +48,7 @@ window.BREATH_RESET_TESTIMONIALS = [
     photo: null,
     featured: "This workshop gave me so much peace through presence.",
     excerpts: ["It’s emotional, powerful, and uplifting."],
-    full: null,
-    contexts: {
-      innerExhale: {
-        featured: "This workshop gave me so much peace through presence. It’s emotional, powerful, and uplifting. If you’re reading this, look for me at the next one."
-      }
-    }
+    full: null
   },
   {
     id: "matthieu",

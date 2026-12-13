@@ -3392,14 +3392,3 @@ button, input, select, textarea { font-family: var(--sans); }
   .tm-excerpts p, .tm-full p { font-size: .9375rem; line-height: 1.68; }
   .tm-closing { font-size: 1.3125rem; padding-left: 14px; }
 }
-
-/* Breathe with me: Inner Exhale reflections, featured with a secondary quote. */
-.sessions-route.refined .past-reflection .tm-feature { text-align: left; }
-.sessions-route.refined .past-secondary { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(28px, 3.5vw, 40px); border-top: 1px solid var(--line-dark); }
-.tm-quote { display: grid; gap: 14px; max-width: 40em; margin: 0; }
-.tm-quote blockquote { margin: 0; }
-.tm-quote p { font: 400 clamp(1.25rem, 1.9vw, 1.5rem)/1.3 var(--serif); color: var(--paper); text-wrap: pretty; }
-@media (min-width: 761px) {
-  .sessions-route.refined .past-secondary { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--column-gap, 64px); }
-  .sessions-route.refined .past-secondary > * { grid-column: 2; }
-}
