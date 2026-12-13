@@ -17,6 +17,202 @@ if (/\/(?:index\.html)?$/.test(location.pathname)) {
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+/* ---------- Dated content ---------- */
+
+document.querySelectorAll("[data-show-until], [data-show-after]").forEach((el) => {
+  const now = Date.now();
+  if (el.dataset.showUntil && now > Date.parse(el.dataset.showUntil)) el.hidden = true;
+  if (el.dataset.showAfter && now > Date.parse(el.dataset.showAfter)) el.hidden = false;
+});
+
+/* ---------- Testimonials ----------
+   Content lives in testimonials.js. Placeholders choose a testimonial (or list)
+   by id, a context for per-page excerpts and a presentation variant. */
+
+const TESTIMONIALS = Object.fromEntries(
+  (window.BREATH_RESET_TESTIMONIALS || [])
+    .filter((t) => t.approved)
+    .map((t) => [t.id, t])
+);
+
+const el = (tag, attrs = {}, children = []) => {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([key, value]) => {
+    if (value === false || value == null) return;
+    if (key === "text") node.textContent = value;
+    else node.setAttribute(key, value === true ? "" : value);
+  });
+  node.append(...[].concat(children).filter(Boolean));
+  return node;
+};
+
+const quoted = (text) => `“${text}”`;
+
+const testimonialFor = (id, context) => {
+  const base = TESTIMONIALS[id];
+  if (!base) return null;
+  return { ...base, ...(base.contexts?.[context] || {}) };
+};
+
+const attribution = (t, { link = false } = {}) => {
+  const offering = link && t.link
+    ? el("a", { href: t.link, text: t.offering })
+    : el("span", { text: t.offering });
+  return el("figcaption", { class: "tm-cite" }, [
+    el("span", { class: "tm-name", text: t.name || "Participant" }),
+    el("span", { class: "tm-sep", "aria-hidden": "true", text: " · " }),
+    offering
+  ]);
+};
+
+const photo = (t) => t.photo
+  ? el("img", { class: "tm-photo", src: t.photo.src, alt: t.photo.alt || "", width: 96, height: 96, loading: "lazy", decoding: "async" })
+  : null;
+
+const renderCompact = (host) => {
+  const items = host.dataset.testimonials.split(",")
+    .map((id) => testimonialFor(id.trim(), host.dataset.context))
+    .filter(Boolean);
+  if (!items.length) return false;
+
+  const slides = items.map((t, i) => el("li", {
+    class: "tm-slide",
+    role: "group",
+    "aria-roledescription": "slide",
+    "aria-label": `${i + 1} of ${items.length}`
+  }, el("figure", { class: "tm-compact" }, [
+    photo(t),
+    el("blockquote", {}, [
+      el("p", { class: "tm-featured", text: quoted(t.featured) }),
+      ...(t.excerpts || []).map((text) => el("p", { class: "tm-support", text: quoted(text) }))
+    ]),
+    attribution(t, { link: true })
+  ])));
+
+  const track = el("ul", { class: "tm-track" }, slides);
+  const prev = el("button", { class: "tm-arrow", type: "button", "aria-label": "Previous reflection" }, el("span", { "aria-hidden": "true", text: "←" }));
+  const next = el("button", { class: "tm-arrow", type: "button", "aria-label": "Next reflection" }, el("span", { "aria-hidden": "true", text: "→" }));
+  const dots = items.map((t, i) => el("button", {
+    class: "tm-dot",
+    type: "button",
+    "aria-label": `Show reflection ${i + 1} of ${items.length}${t.name ? `, ${t.name}` : ""}`
+  }));
+  const controls = el("div", { class: "tm-controls" }, [prev, el("div", { class: "tm-dots" }, dots), next]);
+
+  host.replaceChildren(el("div", {
+    class: "tm-carousel",
+    role: "region",
+    "aria-roledescription": "carousel",
+    "aria-label": host.dataset.label || "Participant reflections"
+  }, [track, controls]));
+
+  let current = 0;
+  const setCurrent = (index) => {
+    current = index;
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+  };
+  const goTo = (index) => {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    track.scrollTo({
+      left: slides[target].offsetLeft - slides[0].offsetLeft,
+      behavior: reduceMotion.matches ? "auto" : "smooth"
+    });
+    setCurrent(target);
+  };
+  let frame = 0;
+  track.addEventListener("scroll", () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const origin = slides[0].offsetLeft;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      const nearest = atEnd ? slides.length - 1 : slides.reduce((best, slide, i) =>
+        Math.abs(slide.offsetLeft - origin - track.scrollLeft) < Math.abs(slides[best].offsetLeft - origin - track.scrollLeft) ? i : best, 0);
+      if (nearest !== current) setCurrent(nearest);
+    });
+  }, { passive: true });
+  prev.addEventListener("click", () => goTo(current - 1));
+  next.addEventListener("click", () => goTo(current + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+  setCurrent(0);
+  return true;
+};
+
+const renderFeatured = (host) => {
+  const t = testimonialFor(host.dataset.testimonial, host.dataset.context);
+  if (!t) return false;
+  const uid = `tm-${t.id}-${host.dataset.context || "featured"}`;
+  const excerpts = el("div", { class: "tm-excerpts", id: `${uid}-excerpts` },
+    (t.excerpts || []).map((text) => el("p", { text: quoted(text) })));
+  const closing = t.closing ? el("p", { class: "tm-closing", text: quoted(t.closing) }) : null;
+  const full = t.full ? el("div", { class: "tm-full", id: `${uid}-full`, hidden: true },
+    t.full.map((text, i, all) => el("p", { text: `${i === 0 ? "“" : ""}${text}${i === all.length - 1 ? "”" : ""}` }))) : null;
+  const spokenLead = el("p", { class: "visually-hidden", text: quoted(t.featured) });
+
+  const figure = el("figure", { class: "tm-feature", "aria-labelledby": `${uid}-label` }, [
+    el("div", { class: "tm-feature-head" }, [
+      t.eyebrow ? el("p", { class: "label", id: `${uid}-label`, text: t.eyebrow }) : null,
+      el("p", { class: "tm-lead", "aria-hidden": "true", text: quoted(t.featured) })
+    ]),
+    el("div", { class: "tm-feature-body" }, [
+      el("blockquote", {}, [
+        spokenLead,
+        excerpts,
+        full,
+        closing
+      ]),
+      photo(t),
+      attribution(t)
+    ])
+  ]);
+
+  if (full) {
+    const label = t.expandLabel || "Read the full experience";
+    const toggle = el("button", {
+      class: "tm-toggle",
+      type: "button",
+      "aria-expanded": "false",
+      "aria-controls": `${uid}-full`
+    }, label);
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Read less" : label;
+      full.hidden = !open;
+      excerpts.hidden = open;
+      spokenLead.hidden = open;
+      if (closing) closing.hidden = open;
+      figure.classList.toggle("is-expanded", open);
+      if (!open && figure.getBoundingClientRect().top < 0) {
+        figure.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+      }
+    });
+    figure.querySelector(".tm-feature-body").append(toggle);
+  }
+
+  host.replaceChildren(figure);
+  return true;
+};
+
+const renderQuote = (host) => {
+  const t = testimonialFor(host.dataset.testimonial, host.dataset.context);
+  if (!t) return false;
+  host.replaceChildren(el("figure", { class: "tm-quote" }, [
+    el("blockquote", {}, el("p", { text: quoted(t.featured) })),
+    attribution(t)
+  ]));
+  return true;
+};
+
+const RENDERERS = { compact: renderCompact, featured: renderFeatured, quote: renderQuote };
+
+document.querySelectorAll("[data-testimonial-variant]").forEach((host) => {
+  const rendered = RENDERERS[host.dataset.testimonialVariant]?.(host);
+  const section = host.closest("[data-testimonial-section]");
+  if (rendered && section) section.hidden = false;
+});
+
 /* ---------- Header + nav ---------- */
 
 const header = document.querySelector("[data-header]");

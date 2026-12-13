@@ -66,7 +66,22 @@
             <h2 id="upcoming-title">What's next.</h2>
           </div>
 
-          <article class="session-availability reveal" id="class-times" aria-labelledby="class-title">
+          <article class="session-availability session-event reveal" id="year-end-reset" aria-labelledby="year-end-reset-title" data-show-until="2026-12-16T20:45:00+11:00">
+            <div>
+              <p class="label">Breathwork experience · Bondi</p>
+              <h3 id="year-end-reset-title">The Year End Reset</h3>
+              <p class="session-event-date"><time datetime="2026-12-16T18:15:00+11:00">Wednesday 16 December</time> · 6:15–8:45pm</p>
+            </div>
+            <div class="availability-detail">
+              <p>Step out of your head, reconnect with your body and reset for the year ahead through two and a half hours of immersive breathwork, music and reflection.</p>
+              <dl class="session-event-facts">
+                <div><dt>Where</dt><dd>Om House, 52 Hall Street, Bondi Beach</dd></div>
+                <div><dt>Guided by</dt><dd>Suraj and Charlotte</dd></div>
+              </dl>
+              <a class="button button-primary" href="https://www.eventbrite.com/e/the-year-end-reset-bondi-breakthrough-breathwork-experience-tickets-2005235332860?aff=oddtdtcreator" target="_blank" rel="noopener">Book on Eventbrite</a>
+            </div>
+          </article>
+          <article class="session-availability reveal" id="class-times" aria-labelledby="class-title" data-show-after="2026-12-16T20:45:00+11:00" hidden>
             <div>
               <p class="label">Classes &amp; workshops · Coming soon</p>
               <h3 id="class-title">New sessions on the way</h3>
@@ -169,10 +184,13 @@
             </figure>
           </div>
           <div class="past-reflection reveal">
-            <blockquote class="past-quote">
+            <div data-testimonial-variant="featured" data-testimonial="matthieu" data-context="innerExhale"></div>
+            <div class="past-secondary" data-testimonial-variant="quote" data-testimonial="bakari" data-context="innerExhale">
+              <blockquote class="past-quote">
                 <p>“This workshop gave me so much peace through presence. It’s emotional, powerful, and uplifting. If you’re reading this, look for me at the next one.”</p>
                 <cite>Bakari, Inner Exhale participant</cite>
               </blockquote>
+            </div>
           </div>
         </div>
       </section>
@@ -232,6 +250,7 @@
     <a class="sticky-cta" href="program.html#waitlist" data-sticky-cta>Join the six-week waitlist</a>
 
     <script src="signup-config.js"></script>
+    <script src="testimonials.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

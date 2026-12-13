@@ -3291,3 +3291,115 @@ button, input, select, textarea { font-family: var(--sans); }
   .program-route.refined .facilitator { align-items: stretch; }
   .program-route.refined .facilitator-photo img { height: 100%; max-height: none; aspect-ratio: auto; }
 }
+
+[hidden] { display: none !important; }
+
+/* Breathe with me: a single dated event in the upcoming list. */
+.sessions-route.refined .session-event-date { margin-top: 12px; font-size: var(--type-small); font-weight: 500; color: var(--ink); }
+.sessions-route.refined .session-event-facts { display: grid; gap: 6px; width: 100%; margin: 0; padding-block: 14px; border-block: 1px solid var(--line-light); }
+.sessions-route.refined .session-event-facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.sessions-route.refined .session-event-facts dt { font-size: var(--type-label); font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--sage-ink); }
+.sessions-route.refined .session-event-facts dd { margin: 0; color: var(--ink); }
+@media (max-width: 520px) {
+  .sessions-route.refined .session-event .button { justify-self: stretch; }
+}
+
+/* Testimonials: shared attribution. */
+.tm-cite { display: flex; flex-wrap: wrap; gap: 0 2px; font-size: var(--type-meta); line-height: 1.5; letter-spacing: .01em; }
+.tm-name { font-weight: 600; }
+.tm-cite a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: currentColor; transition: text-decoration-color 180ms var(--ease); }
+.surface-paper .tm-cite, .surface-paper-2 .tm-cite { color: var(--ink-soft); }
+.surface-paper .tm-name, .surface-paper-2 .tm-name { color: var(--ink); }
+.surface-paper .tm-cite a, .surface-paper-2 .tm-cite a { text-decoration-color: rgba(23, 19, 15, .3); }
+.surface-paper .tm-cite a:hover, .surface-paper-2 .tm-cite a:hover { text-decoration-color: currentColor; }
+.surface-night .tm-cite, .surface-night-2 .tm-cite { color: var(--mist); }
+.surface-night .tm-name, .surface-night-2 .tm-name { color: var(--paper); }
+.tm-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+
+/* Testimonials, compact: static three-column grid; swipeable on small screens. */
+.refined .testimonials-home .section-head { margin-bottom: clamp(32px, 4vw, 52px); }
+.tm-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.tm-slide { display: flex; padding-inline: clamp(24px, 3vw, 48px); border-left: 1px solid var(--line-light); }
+.tm-slide:first-child { padding-left: 0; border-left: 0; }
+.tm-slide:last-child { padding-right: 0; }
+.tm-compact { display: flex; flex-direction: column; gap: 22px; width: 100%; margin: 0; }
+.tm-compact blockquote { display: grid; gap: 16px; margin: 0; }
+.tm-featured { font: 400 clamp(1.5rem, 2.1vw, 1.875rem)/1.24 var(--serif); letter-spacing: -.01em; color: var(--ink); text-wrap: pretty; }
+.tm-support { max-width: 32em; font-size: var(--type-body); line-height: 1.68; color: var(--ink-soft); text-wrap: pretty; }
+.tm-compact .tm-cite { margin-top: auto; padding-top: 4px; }
+.tm-controls { display: none; }
+
+@media (max-width: 760px) {
+  .tm-carousel { margin-inline: calc(var(--gutter) * -1); }
+  .tm-track {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tm-track::-webkit-scrollbar { display: none; }
+  .tm-slide { flex: 0 0 84%; padding-inline: 20px; scroll-snap-align: start; }
+  .tm-slide:first-child { padding-left: 0; }
+  .tm-slide:last-child { flex-basis: calc(84% - 20px); padding-right: 0; }
+  .tm-featured { font-size: clamp(1.375rem, 6vw, 1.625rem); }
+  .tm-support { font-size: .9375rem; line-height: 1.62; }
+  .tm-compact { gap: 18px; }
+  .tm-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-inline: var(--gutter); }
+  .tm-dots { display: flex; }
+  .tm-dot { display: grid; place-items: center; width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tm-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(23, 19, 15, .24); transition: background-color 200ms var(--ease), transform 200ms var(--ease); }
+  .tm-dot[aria-current="true"]::before { background: var(--ink); transform: scale(1.25); }
+  .tm-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-light); border-radius: 50%; background: transparent; color: var(--ink); font: 500 1rem/1 var(--sans); cursor: pointer; transition: border-color 180ms var(--ease), opacity 180ms var(--ease); }
+  .tm-arrow:hover:not(:disabled) { border-color: var(--ink); }
+  .tm-arrow:disabled { opacity: .35; cursor: default; }
+  .tm-carousel :focus-visible { outline: 2px solid var(--sage-ink); outline-offset: 2px; }
+}
+
+/* Testimonials, featured: one participant's reflection with an expandable full text. */
+.refined .testimonial-feature.section { padding-block: clamp(56px, 7vw, 104px); }
+.tm-feature { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--column-gap, 64px); align-items: start; margin: 0; }
+.tm-feature-head { display: grid; gap: 20px; }
+.tm-lead { max-width: 15em; font: 400 clamp(1.875rem, 3.1vw, 2.75rem)/1.16 var(--serif); letter-spacing: -.015em; text-wrap: pretty; }
+.tm-feature-body { display: grid; gap: 24px; justify-items: start; max-width: 36em; padding-top: 40px; }
+.tm-feature blockquote { display: grid; gap: 24px; margin: 0; }
+.tm-excerpts, .tm-full { display: grid; gap: 18px; }
+.tm-excerpts p, .tm-full p { font-size: 1.0625rem; line-height: 1.75; text-wrap: pretty; }
+.tm-closing { padding-left: 18px; border-left: 2px solid var(--sage); font: 400 clamp(1.375rem, 2vw, 1.75rem)/1.28 var(--serif); text-wrap: pretty; }
+.tm-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid currentColor; background: none; font: 600 var(--type-body)/1.2 var(--sans); cursor: pointer; }
+.tm-toggle::after { content: "+"; font-weight: 500; }
+.tm-toggle[aria-expanded="true"]::after { content: "−"; }
+.tm-feature .tm-cite { padding-top: 16px; border-top: 1px solid var(--line-dark); width: 100%; }
+.surface-night .tm-feature, .surface-night-2 .tm-feature { color: var(--paper); }
+.surface-night .tm-lead { color: var(--paper); }
+.surface-night .tm-excerpts p, .surface-night .tm-full p { color: var(--mist); }
+.surface-night .tm-full p { color: rgba(239, 231, 217, .82); }
+.surface-night .tm-closing { color: var(--sage-bright); }
+.surface-night .tm-toggle { color: var(--sage-bright); }
+.surface-night .tm-feature :focus-visible { outline: 2px solid var(--sage-bright); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .refined .testimonial-feature.section { padding-block: 48px; }
+  .tm-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .tm-feature-head { gap: 14px; }
+  .tm-lead { max-width: none; font-size: clamp(1.5rem, 6.4vw, 1.875rem); line-height: 1.2; }
+  .tm-feature-body { gap: 20px; padding-top: 0; }
+  .tm-feature blockquote { gap: 20px; }
+  .tm-excerpts, .tm-full { gap: 14px; }
+  .tm-excerpts p, .tm-full p { font-size: .9375rem; line-height: 1.68; }
+  .tm-closing { font-size: 1.3125rem; padding-left: 14px; }
+}
+
+/* Breathe with me: Inner Exhale reflections, featured with a secondary quote. */
+.sessions-route.refined .past-reflection .tm-feature { text-align: left; }
+.sessions-route.refined .past-secondary { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(28px, 3.5vw, 40px); border-top: 1px solid var(--line-dark); }
+.tm-quote { display: grid; gap: 14px; max-width: 40em; margin: 0; }
+.tm-quote blockquote { margin: 0; }
+.tm-quote p { font: 400 clamp(1.25rem, 1.9vw, 1.5rem)/1.3 var(--serif); color: var(--paper); text-wrap: pretty; }
+@media (min-width: 761px) {
+  .sessions-route.refined .past-secondary { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--column-gap, 64px); }
+  .sessions-route.refined .past-secondary > * { grid-column: 2; }
+}
