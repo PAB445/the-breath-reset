@@ -40,10 +40,30 @@ window.BREATH_RESET_TESTIMONIALS = [
     }
   },
   {
+    id: "arthur",
+    name: "Arthur",
+    offering: "The Year End Reset",
+    link: "breathe-with-me.html#year-end-reset-recap",
+    approved: true,
+    photo: null,
+    featured: "I felt very calm, relaxed, and grateful, enabling me to reflect and have some beautiful downloads.",
+    excerpts: ["It was a wonderful session."],
+    full: null,
+    contexts: {
+      yearEndReset: {
+        eyebrow: "Reflections from The Year End Reset",
+        excerpts: [
+          "It was a wonderful session.",
+          "Thank you so much for holding the space. I really, really appreciate it."
+        ]
+      }
+    }
+  },
+  {
     id: "bakari",
     name: "Bakari",
     offering: "The Inner Exhale",
-    link: "breathe-with-me.html#past",
+    link: "breathe-with-me.html#inner-exhale",
     approved: true,
     photo: null,
     featured: "This workshop gave me so much peace through presence.",
@@ -54,7 +74,7 @@ window.BREATH_RESET_TESTIMONIALS = [
     id: "matthieu",
     name: "Matthieu",
     offering: "The Inner Exhale",
-    link: "breathe-with-me.html#past",
+    link: "breathe-with-me.html#inner-exhale",
     approved: true,
     photo: null,
     featured: "I gradually felt a profound sense of presence, warmth, and clarity.",

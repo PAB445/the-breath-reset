@@ -2988,6 +2988,8 @@ p {
 }
 
 /* Past workshop: one photograph and a quiet closing testimonial. */
+.refined .past-event { scroll-margin-top: calc(var(--header-h) + 24px); }
+.refined .past-event + .past-event { margin-top: clamp(64px, 8vw, 112px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line-dark); }
 .refined .past-heading { margin-bottom: clamp(32px, 4vw, 56px); }
 .refined .past-heading h2 { margin-block: 16px; font-size: var(--type-section); line-height: 1.08; }
 .refined .past-heading h2 em { color: var(--sage-bright); }
